@@ -1,753 +1,299 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DigitalVault | eBooks & KDP Services</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trending Store - Winning Products</title>
+  <style>
+    :root {
+      --primary: #2b2b2b;
+      --accent: #008060;
+      --light-bg: #f6f6f7;
+      --card-bg: #ffffff;
+      --text: #333333;
+      --gray: #6d7175;
+      --border: #e1e3e5;
+    }
 
-    <style>
-        :root {
-            --primary: #4F46E5;
-            --primary-dark: #4338CA;
-            --accent: #10B981;
-            --bg-dark: #0F172A;
-            --bg-card: #1E293B;
-            --text-main: #F8FAFC;
-            --text-muted: #94A3B8;
-            --border: #334155;
-            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: var(--font-family);
-            scroll-behavior: smooth;
-        }
+    body {
+      background-color: var(--light-bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
+    /* Header & Navigation */
+    header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
+    .announcement-bar {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
 
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background-color: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid var(--border);
-        }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+    }
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 70px;
-        }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
 
-        .logo {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-main);
-            text-decoration: none;
-        }
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #111827 0%, #374151 100%);
+      color: #fff;
+      text-align: center;
+      padding: 60px 20px;
+    }
 
-        .logo span {
-            color: var(--primary);
-        }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
 
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
+    .hero p {
+      font-size: 1.1rem;
+      color: #d1d5db;
+    }
 
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
+    /* Main Product Grid */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
 
-        .nav-links a:hover {
-            color: var(--text-main);
-        }
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      text-align: center;
+    }
 
-        .btn {
-            display: inline-block;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            border: none;
-            transition: all 0.2s ease;
-        }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
 
-        .btn-primary {
-            background-color: var(--primary);
-            color: white;
-        }
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
 
-        .btn-primary:hover {
-            background-color: var(--primary-dark);
-        }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
 
-        .btn-outline {
-            background-color: transparent;
-            color: var(--text-main);
-            border: 1px solid var(--border);
-        }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #d9381e;
+      color: #fff;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
 
-        .btn-outline:hover {
-            background-color: var(--bg-card);
-        }
+    .image-container {
+      position: relative;
+      width: 100%;
+      padding-top: 100%; /* 1:1 Aspect Ratio */
+      background: #fafafa;
+    }
 
-        .hero {
-            padding: 160px 0 100px;
-            text-align: center;
-        }
+    .image-container img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-        .hero h1 {
-            font-size: 3.25rem;
-            font-weight: 800;
-            line-height: 1.15;
-            margin-bottom: 1.25rem;
-            background: linear-gradient(to right, #ffffff, #94a3b8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .product-info {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
 
-        .hero p {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            max-width: 700px;
-            margin: 0 auto 2rem;
-        }
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
 
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-        }
+    .price-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
 
-        section {
-            padding: 80px 0;
-        }
+    .current-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
 
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
+    .original-price {
+      font-size: 1rem;
+      color: var(--gray);
+      text-decoration: line-through;
+    }
 
-        .section-title h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
+    .btn-buy {
+      margin-top: auto;
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
 
-        .section-title p {
-            color: var(--text-muted);
-        }
+    .btn-buy:hover {
+      background: #005e46;
+    }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.75rem;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .card-image {
-            width: 100%;
-            height: 180px;
-            background-color: var(--bg-dark);
-            border-radius: 8px;
-            margin-bottom: 1.25rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            font-weight: 500;
-            border: 1px solid var(--border);
-            text-align: center;
-            padding: 1rem;
-        }
-
-        .card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: auto;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-            gap: 1rem;
-        }
-
-        .price {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--accent);
-        }
-
-        .service-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-        }
-
-        .service-card h3 {
-            margin-bottom: 0.75rem;
-            font-size: 1.15rem;
-        }
-
-        .service-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        .about-content {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 3rem;
-            max-width: 850px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .about-content p {
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-            font-size: 1.05rem;
-        }
-
-        .contact-form {
-            max-width: 600px;
-            margin: 0 auto;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2.5rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.25rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            background-color: var(--bg-dark);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            color: var(--text-main);
-            font-size: 0.95rem;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 3rem 0;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .social-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-        }
-
-        .social-links a:hover {
-            color: var(--text-main);
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.25rem;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-            }
-
-            .about-content,
-            .contact-form {
-                padding: 1.5rem;
-            }
-
-            .card-footer {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .card-footer .btn {
-                text-align: center;
-            }
-        }
-    </style>
+    /* Footer */
+    footer {
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
-
 <body>
 
-    <header>
-        <div class="container">
-            <nav>
-                <a href="#" class="logo">Digital<span>Vault</span></a>
+  <div class="announcement-bar">
+    ⚡ Free Worldwide Shipping On All Orders Today Only!
+  </div>
 
-                <ul class="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#products">Products</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">TRENDING STORE</a>
+    </div>
+  </header>
 
-                <a href="#products" class="btn btn-primary">
-                    Explore Products
-                </a>
-            </nav>
+  <section class="hero">
+    <h1>Best-Selling Trending Products</h1>
+    <p>Top-rated items handpicked for quality and value</p>
+  </section>
+
+  <main class="container">
+    <h2 class="section-title">Winning Products</h2>
+    
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="image-container">
+          <span class="badge">Save 50%</span>
+          <img src="https://images.unsplash.com/photo-1507499739999-097706ad8914?w=500&auto=format&fit=crop" alt="Sunset Projection Lamp">
         </div>
-    </header>
-
-
-    <section class="hero">
-        <div class="container">
-
-            <h1>
-                Premium Digital Products &<br>
-                Amazon KDP Solutions
-            </h1>
-
-            <p>
-                Discover professionally created eBooks, Amazon KDP books,
-                digital products, and publishing services designed for
-                readers, creators, and aspiring authors.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="#products" class="btn btn-primary">
-                    Explore Products
-                </a>
-
-                <a href="#services" class="btn btn-outline">
-                    Our Services
-                </a>
-            </div>
-
+        <div class="product-info">
+          <h3 class="product-title">LED Sunset Projection Atmosphere Lamp</h3>
+          <div class="price-container">
+            <span class="current-price">$24.99</span>
+            <span class="original-price">$49.99</span>
+          </div>
+          <button class="btn-buy">Add to Cart</button>
         </div>
-    </section>
+      </div>
 
-
-    <section id="about">
-        <div class="container">
-
-            <div class="section-title">
-                <h2>About DigitalVault</h2>
-                <p>Digital products, eBooks & Amazon KDP services</p>
-            </div>
-
-            <div class="about-content">
-
-                <p>
-                    Welcome to DigitalVault. I create and provide
-                    high-quality eBooks, Amazon KDP books, digital products,
-                    and publishing services.
-                </p>
-
-                <p>
-                    My goal is to provide useful digital resources for
-                    readers, creators, and aspiring authors while helping
-                    businesses and individuals build professional digital
-                    products.
-                </p>
-
-            </div>
-
+      <div class="product-card">
+        <div class="image-container">
+          <span class="badge">Hot</span>
+          <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500&auto=format&fit=crop" alt="Ultrasonic Skincare Scrubber">
         </div>
-    </section>
-
-
-    <section id="products">
-
-        <div class="container">
-
-            <div class="section-title">
-                <h2>Featured Digital Products</h2>
-                <p>Explore our latest eBooks and digital resources</p>
-            </div>
-
-
-            <div class="grid">
-
-
-                <!-- Amazon Book -->
-
-                <div class="card">
-
-                    <div class="card-image">
-                        The Meal & Grocery Automation System
-                    </div>
-
-                    <h3>
-                        The Meal & Grocery Automation System
-                    </h3>
-
-                    <p>
-                        A practical guide designed to make meal planning
-                        and grocery shopping easier, more organized,
-                        and more efficient.
-                    </p>
-
-                    <div class="card-footer">
-
-                        <span class="price">
-                            $10.00
-                        </span>
-
-                        <a
-                            href="https://www.amazon.com/dp/B0HGWSRS59"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn btn-primary"
-                        >
-                            Buy on Amazon
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <!-- KDP Service Product -->
-
-                <div class="card">
-
-                    <div class="card-image">
-                        Amazon KDP Services
-                    </div>
-
-                    <h3>
-                        Amazon KDP Publishing Support
-                    </h3>
-
-                    <p>
-                        Professional assistance with book formatting,
-                        interior design, cover preparation, and publishing
-                        setup for Amazon KDP.
-                    </p>
-
-                    <div class="card-footer">
-
-                        <span class="price">
-                            Service
-                        </span>
-
-                        <a
-                            href="#contact"
-                            class="btn btn-primary"
-                        >
-                            Contact Me
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Digital Product -->
-
-                <div class="card">
-
-                    <div class="card-image">
-                        Digital eBook & PDF Products
-                    </div>
-
-                    <h3>
-                        Digital eBooks & PDF Resources
-                    </h3>
-
-                    <p>
-                        Useful digital guides, workbooks, planners,
-                        templates, and downloadable resources for
-                        creators and readers.
-                    </p>
-
-                    <div class="card-footer">
-
-                        <span class="price">
-                            Coming Soon
-                        </span>
-
-                        <a
-                            href="#contact"
-                            class="btn btn-primary"
-                        >
-                            Learn More
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-            </div>
-
+        <div class="product-info">
+          <h3 class="product-title">Ultrasonic Facial Skin Scrubber & Cleaner</h3>
+          <div class="price-container">
+            <span class="current-price">$29.99</span>
+            <span class="original-price">$59.99</span>
+          </div>
+          <button class="btn-buy">Add to Cart</button>
         </div>
+      </div>
 
-    </section>
-
-
-    <section id="services">
-
-        <div class="container">
-
-            <div class="section-title">
-                <h2>Author & Digital Services</h2>
-                <p>Professional support for authors and digital creators</p>
-            </div>
-
-
-            <div class="grid">
-
-
-                <div class="service-card">
-
-                    <h3>
-                        Amazon KDP Formatting
-                    </h3>
-
-                    <p>
-                        Professional book interior formatting,
-                        layout preparation, and cover formatting
-                        for Amazon KDP publishing.
-                    </p>
-
-                </div>
-
-
-                <div class="service-card">
-
-                    <h3>
-                        eBook Creation
-                    </h3>
-
-                    <p>
-                        Assistance with eBook structure, formatting,
-                        content preparation, and professional digital
-                        presentation.
-                    </p>
-
-                </div>
-
-
-                <div class="service-card">
-
-                    <h3>
-                        Digital Product Design
-                    </h3>
-
-                    <p>
-                        Custom planners, workbooks, printable PDFs,
-                        templates, and other digital resources.
-                    </p>
-
-                </div>
-
-
-            </div>
-
+      <div class="product-card">
+        <div class="image-container">
+          <span class="badge">Best Seller</span>
+          <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500&auto=format&fit=crop" alt="Wireless Noise Canceling Headphones">
         </div>
-
-    </section>
-
-
-    <section id="contact">
-
-        <div class="container">
-
-            <div class="section-title">
-
-                <h2>
-                    Get In Touch
-                </h2>
-
-                <p>
-                    Have a custom project or question?
-                    Send a message below.
-                </p>
-
-            </div>
-
-
-            <form
-                class="contact-form"
-                action="mailto:"
-                method="POST"
-                enctype="text/plain"
-            >
-
-                <div class="form-group">
-
-                    <label for="name">
-                        Your Name
-                    </label>
-
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        placeholder="Your Name"
-                        required
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="email">
-                        Your Email
-                    </label>
-
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="Your Email"
-                        required
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="message">
-                        Your Message
-                    </label>
-
-                    <textarea
-                        id="message"
-                        name="message"
-                        placeholder="Tell me about your project..."
-                        required
-                    ></textarea>
-
-                </div>
-
-
-                <button
-                    type="submit"
-                    class="btn btn-primary"
-                    style="width: 100%;"
-                >
-                    Send Message
-                </button>
-
-            </form>
-
+        <div class="product-info">
+          <h3 class="product-title">Pro Wireless Noise-Canceling Headphones</h3>
+          <div class="price-container">
+            <span class="current-price">$89.99</span>
+            <span class="original-price">$149.99</span>
+          </div>
+          <button class="btn-buy">Add to Cart</button>
         </div>
+      </div>
 
-    </section>
-
-
-    <footer>
-
-        <div class="container">
-
-            <div class="social-links">
-
-                <a href="#" target="_blank">
-                    Instagram
-                </a>
-
-                <a href="#" target="_blank">
-                    Facebook
-                </a>
-
-                <a href="#" target="_blank">
-                    TikTok
-                </a>
-
-                <a
-                    href="https://www.amazon.com/dp/B0HGWSRS59"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Amazon Book
-                </a>
-
-            </div>
-
-            <p>
-                &copy; 2026 DigitalVault. All rights reserved.
-            </p>
-
+      <div class="product-card">
+        <div class="image-container">
+          <span class="badge">Limited</span>
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop" alt="Smart Fitness Watch">
         </div>
+        <div class="product-info">
+          <h3 class="product-title">Waterproof Smart Fitness Tracker Watch</h3>
+          <div class="price-container">
+            <span class="current-price">$39.99</span>
+            <span class="original-price">$79.99</span>
+          </div>
+          <button class="btn-buy">Add to Cart</button>
+        </div>
+      </div>
 
-    </footer>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Trending Store. All rights reserved.</p>
+  </footer>
 
 </body>
 </html>
